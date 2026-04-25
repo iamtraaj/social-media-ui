@@ -1,0 +1,156 @@
+@use '../abstracts' as *;
+
+.sidebar {
+  padding: $space-8 $space-5;
+  @include flex(column, flex-start, flex-start, $space-2);
+
+  @include respond-to(lg) { display: none; }
+
+  // --- Nav List ---
+  &__nav {
+    width: 100%;
+    @include flex(column, stretch, flex-start, $space-1);
+  }
+
+  // --- Nav Item ---
+  &__item {
+    @include flex(row, center, flex-start, $space-3);
+    padding: $space-3 $space-4;
+    border-radius: $radius-md;
+    color: $color-text-secondary;
+    font-weight: $font-weight-medium;
+    font-size: $font-size-sm;
+    cursor: pointer;
+    position: relative;
+    transition:
+      color $transition-base,
+      background $transition-base,
+      transform $transition-spring;
+    text-decoration: none;
+    border: 1px solid transparent;
+
+    &-icon {
+      width: 22px;
+      height: 22px;
+      @include flex-center;
+      flex-shrink: 0;
+      transition: transform $transition-spring;
+    }
+
+    &-label { flex: 1; }
+
+    &-badge {
+      font-family: $font-mono;
+      font-size: $font-size-xs;
+      font-weight: $font-weight-bold;
+      background: $color-accent;
+      color: white;
+      border-radius: $radius-full;
+      padding: 1px $space-2;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    // Hover state
+    &:hover {
+      color: $color-text-primary;
+      background: rgba(255, 255, 255, 0.04);
+      border-color: $color-border;
+      transform: translateX(3px);
+
+      .sidebar__item-icon { transform: scale(1.12); }
+    }
+
+    // Active state
+    &--active {
+      color: $color-text-primary;
+      background: rgba($color-accent, 0.12);
+      border-color: $color-border-active;
+      font-weight: $font-weight-semibold;
+      transform: translateX(2px);
+      box-shadow: inset 0 0 0 1px rgba($color-accent, 0.15);
+
+      &:hover {
+        transform: translateX(2px);
+        background: rgba($color-accent, 0.16);
+      }
+
+      .sidebar__item-icon {
+        color: $color-accent-light;
+        filter: drop-shadow(0 0 6px $color-accent-glow);
+        transform: scale(1.05);
+      }
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 20%;
+        height: 60%;
+        width: 3px;
+        border-radius: 0 $radius-full $radius-full 0;
+        background: linear-gradient($color-accent, $color-accent-light);
+        transition: all $transition-base;
+        opacity: 1;
+      }
+    }
+  }
+
+  // --- Divider ---
+  &__divider {
+    width: 100%;
+    height: 1px;
+    background: $color-border;
+    margin: $space-4 0;
+  }
+
+  // --- Profile card ---
+  &__profile {
+    margin-top: auto;
+    width: 100%;
+    padding: $space-4;
+    border-radius: $radius-md;
+    background: $color-bg-card;
+    border: 1px solid $color-border;
+    @include flex(row, center, flex-start, $space-3);
+    cursor: pointer;
+    transition: border-color $transition-base, background $transition-base;
+
+    &:hover {
+      border-color: $color-border-active;
+      background: $color-bg-card-hover;
+    }
+
+    &-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: $radius-full;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid $color-accent;
+
+      img { width: 100%; height: 100%; object-fit: cover; }
+    }
+
+    &-info { flex: 1; overflow: hidden; }
+
+    &-name {
+      font-size: $font-size-sm;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+      @include truncate(1);
+    }
+
+    &-handle {
+      font-size: $font-size-xs;
+      color: $color-text-muted;
+      font-family: $font-mono;
+    }
+
+    &-menu-icon {
+      color: $color-text-muted;
+      width: 16px;
+      height: 16px;
+    }
+  }
+}

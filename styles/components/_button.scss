@@ -1,0 +1,158 @@
+@use '../abstracts' as *;
+
+// --- Base Button ---
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  border: 1px solid transparent;
+  border-radius: $radius-full;
+  font-family: $font-body;
+  font-weight: $font-weight-semibold;
+  font-size: $font-size-sm;
+  line-height: 1;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background $transition-base,
+    border-color $transition-base,
+    color $transition-base,
+    box-shadow $transition-base,
+    transform $transition-spring;
+  white-space: nowrap;
+  user-select: none;
+  @include focus-ring;
+
+  // Default size
+  padding: $space-3 $space-5;
+  height: 40px;
+
+  &:active { transform: scale(0.96); }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  // --- Icon inside ---
+  svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  &--sm {
+    height: 32px;
+    padding: $space-2 $space-4;
+    font-size: $font-size-xs;
+
+    svg { width: 14px; height: 14px; }
+  }
+
+  &--lg {
+    height: 48px;
+    padding: $space-4 $space-8;
+    font-size: $font-size-base;
+
+    svg { width: 20px; height: 20px; }
+  }
+
+  &--primary {
+    background: $color-accent;
+    border-color: $color-accent;
+    color: white;
+    box-shadow: 0 4px 14px alpha($color-accent, 0.35);
+
+    &:hover {
+      background: $color-accent-light;
+      border-color: $color-accent-light;
+      box-shadow: 0 6px 20px alpha($color-accent, 0.5);
+      transform: translateY(-1px);
+    }
+  }
+
+  &--outline {
+    background: transparent;
+    border-color: $color-border-active;
+    color: $color-accent-light;
+
+    &:hover {
+      background: rgba($color-accent, 0.1);
+      border-color: $color-accent-light;
+    }
+  }
+
+  &--ghost {
+    background: transparent;
+    border-color: transparent;
+    color: $color-text-secondary;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: $color-text-primary;
+    }
+  }
+
+  &--danger {
+    background: alpha($color-like, 0.15);
+    border-color: alpha($color-like, 0.4);
+    color: $color-like;
+
+    &:hover {
+      background: alpha($color-like, 0.25);
+      border-color: $color-like;
+      box-shadow: 0 0 16px $color-like-glow;
+    }
+  }
+
+  &--gradient {
+    background: linear-gradient(135deg, $color-accent, shade($color-like, 10%));
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 4px 18px alpha($color-accent, 0.4);
+
+    &:hover {
+      box-shadow: 0 6px 24px alpha($color-accent, 0.55);
+      transform: translateY(-1px);
+    }
+  }
+
+  &--icon {
+    @include icon-btn(40px);
+    padding: 0;
+    border-radius: $radius-full;
+    border: 1px solid $color-border;
+    color: $color-text-secondary;
+
+    &:hover {
+      border-color: $color-border-active;
+      color: $color-text-primary;
+    }
+
+    &.btn--sm { @include icon-btn(32px); }
+    &.btn--lg { @include icon-btn(48px); }
+  }
+
+  &--block {
+    width: 100%;
+  }
+
+  &--loading {
+    position: relative;
+    pointer-events: none;
+    color: transparent;
+
+    &::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: $radius-full;
+      animation: ring-spin 0.6s linear infinite;
+    }
+  }
+}

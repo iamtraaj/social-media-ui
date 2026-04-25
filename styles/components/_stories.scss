@@ -1,0 +1,135 @@
+@use '../abstracts' as *;
+
+.stories {
+  @include card($space-4);
+  overflow: hidden;
+
+  // --- Header ---
+  &__header {
+    @include flex(row, center, space-between, $space-3);
+    margin-bottom: $space-4;
+  }
+
+  &__title {
+    font-family: $font-display;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-bold;
+    color: $color-text-primary;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  &__see-all {
+    font-size: $font-size-xs;
+    color: $color-accent-light;
+    cursor: pointer;
+    font-weight: $font-weight-medium;
+    transition: color $transition-fast;
+
+    &:hover { color: $color-accent; }
+  }
+
+  // --- Scroll Track ---
+  &__track {
+    @include flex(row, center, flex-start, $space-4);
+    overflow-x: auto;
+    padding-bottom: $space-2;
+    @include custom-scrollbar(3px, $color-accent);
+    scroll-snap-type: x mandatory;
+
+    // Hide scrollbar visually on non-hover
+    &:not(:hover) {
+      scrollbar-width: none;
+      &::-webkit-scrollbar { display: none; }
+    }
+  }
+
+  // --- Story Item ---
+  &__item {
+    @include flex(column, center, flex-start, $space-2);
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    cursor: pointer;
+    width: 68px;
+    animation: fade-in-up 0.35s ease both;
+
+    @for $i from 1 through 10 {
+      &:nth-child(#{$i}) { animation-delay: #{($i - 1) * 0.05s}; }
+    }
+  }
+
+  // --- Avatar with ring ---
+  &__avatar-wrap {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    padding: 2px;
+    border-radius: $radius-full;
+    background: linear-gradient(135deg, $story-ring-start, $story-ring-end);
+    transition: transform $transition-spring, box-shadow $transition-base;
+
+    &:hover {
+      transform: scale(1.07) translateY(-2px);
+      box-shadow: 0 8px 24px alpha($color-accent, 0.3);
+    }
+
+    // Seen state — dim the ring
+    .stories__item--seen & {
+      background: $color-text-muted;
+    }
+
+    // Add story
+    &--add {
+      background: $color-bg-input;
+      border: 2px dashed $color-border-active;
+
+      .stories__add-icon {
+        position: absolute;
+        bottom: -2px;
+        right: -2px;
+        width: 20px;
+        height: 20px;
+        background: $color-accent;
+        border-radius: $radius-full;
+        border: 2px solid $color-bg-card;
+        @include flex-center;
+        font-size: 12px;
+        color: white;
+        font-weight: $font-weight-bold;
+        line-height: 1;
+      }
+    }
+  }
+
+  &__avatar-img {
+    width: 100%;
+    height: 100%;
+    border-radius: $radius-full;
+    object-fit: cover;
+    border: 2px solid $color-bg-card;
+    display: block;
+  }
+
+  // --- Story Username ---
+  &__name {
+    font-size: $font-size-xs;
+    color: $color-text-secondary;
+    font-weight: $font-weight-medium;
+    text-align: center;
+    width: 100%;
+    @include truncate(1);
+    transition: color $transition-fast;
+
+    .stories__item:hover & { color: $color-text-primary; }
+
+    .stories__item--seen & { color: $color-text-muted; }
+  }
+
+  // --- Story label ---
+  &__item--own {
+    .stories__name {
+      color: $color-accent-light;
+      font-weight: $font-weight-semibold;
+    }
+  }
+}

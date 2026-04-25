@@ -1,0 +1,54 @@
+@use 'sass:math';
+@use 'sass:color';
+@use 'variables' as *;
+
+@function sp($multiplier) {
+  @return math.div($multiplier, 4) * 1rem;
+}
+
+@function fluid-type($min-size, $max-size, $min-vw: 320px, $max-vw: 1280px) {
+  $slope: math.div($max-size - $min-size, $max-vw - $min-vw);
+  $intercept: $min-size - ($slope * $min-vw);
+  @return clamp(#{$min-size}, #{$slope * 100vw} + #{$intercept}, #{$max-size});
+}
+
+@function alpha($color, $opacity) {
+  @return rgba($color, $opacity);
+}
+
+$z-layers: (
+  base:     1,
+  dropdown: 10,
+  sticky:   100,
+  navbar:   200,
+  modal:    300,
+  toast:    400,
+);
+
+@function z($layer) {
+  @if map-has-key($z-layers, $layer) {
+    @return map-get($z-layers, $layer);
+  }
+  @warn "Unknown z-layer: `#{$layer}`.";
+  @return null;
+}
+
+@function strip-unit($number) {
+  @return math.div($number, ($number * 0 + 1));
+}
+
+@function rem($px, $base: 16) {
+  @return math.div(strip-unit($px), $base) * 1rem;
+}
+
+@function clamp-val($min, $val, $max) {
+  @return clamp(#{$min}, #{$val}, #{$max});
+}
+
+@function shade($clr, $amount) {
+  @return color.mix(black, $clr, $amount);
+}
+
+@function tint($clr, $amount) {
+  @return color.mix(white, $clr, $amount);
+}

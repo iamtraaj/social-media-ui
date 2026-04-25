@@ -1,0 +1,63 @@
+@use '../abstracts' as *;
+
+// --- App Shell ---
+.app-shell {
+  min-height: 100vh;
+  background: $color-bg-primary;
+}
+
+// --- Main Layout ---
+.feed-layout {
+  display: grid;
+  grid-template-columns: $sidebar-left-width 1fr $sidebar-right-width;
+  grid-template-rows: $navbar-height 1fr;
+  grid-template-areas:
+    "navbar  navbar  navbar"
+    "sidebar feed    aside";
+  min-height: 100vh;
+  max-width: 1440px;
+  margin: 0 auto;
+
+  @include respond-to(xl) {
+    grid-template-columns: $sidebar-left-width 1fr;
+    grid-template-areas:
+      "navbar navbar"
+      "sidebar feed";
+  }
+
+  @include respond-to(lg) {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "navbar"
+      "feed";
+  }
+
+  // --- Regions ---
+  &__navbar  { grid-area: navbar; }
+  &__sidebar { grid-area: sidebar; }
+  &__feed    { grid-area: feed; }
+  &__aside   { grid-area: aside; }
+}
+
+// --- Feed Column ---
+.feed-column {
+  padding: $space-6 $space-8;
+  max-width: calc(#{$feed-max-width} + #{$space-8 * 2});
+  width: 100%;
+  margin: 0 auto;
+
+  @include custom-scrollbar;
+
+  @include respond-to(sm) {
+    padding: $space-4;
+  }
+}
+
+// --- Sticky Columns ---
+.sticky-column {
+  position: sticky;
+  top: $navbar-height;
+  height: calc(100vh - #{$navbar-height});
+  overflow-y: auto;
+  @include custom-scrollbar;
+}

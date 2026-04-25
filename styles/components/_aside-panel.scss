@@ -1,0 +1,108 @@
+@use '../abstracts' as *;
+
+.aside-panel {
+  padding: $space-6 $space-5;
+  @include flex(column, stretch, flex-start, $space-5);
+
+  @include respond-to(xl) { display: none; }
+
+  // --- Section card ---
+  &__section {
+    @include card($space-5);
+  }
+
+  &__section-title {
+    font-family: $font-display;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    color: $color-text-muted;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: $space-4;
+  }
+
+  // --- Suggestion Item ---
+  &__suggestion {
+    @include flex(row, center, space-between, $space-3);
+    padding: $space-3 0;
+    border-bottom: 1px solid $color-border;
+    transition: opacity $transition-fast;
+
+    &:last-child { border-bottom: none; padding-bottom: 0; }
+    &:first-of-type { padding-top: 0; }
+
+    &:hover { opacity: 0.88; }
+  }
+
+  &__suggestion-user {
+    @include flex(row, center, flex-start, $space-3);
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__suggestion-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: $radius-full;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 2px solid $color-border;
+  }
+
+  &__suggestion-info { overflow: hidden; }
+
+  &__suggestion-name {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    @include truncate(1);
+  }
+
+  &__suggestion-reason {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+    @include truncate(1);
+  }
+
+  // --- Trending Item ---
+  &__trend {
+    @include flex(row, flex-start, space-between, $space-3);
+    padding: $space-3 0;
+    border-bottom: 1px solid $color-border;
+    cursor: pointer;
+    transition: background $transition-fast;
+    border-radius: $radius-sm;
+
+    &:last-child { border-bottom: none; padding-bottom: 0; }
+    &:first-of-type { padding-top: 0; }
+
+    &:hover .aside-panel__trend-tag { color: $color-accent-light; }
+  }
+
+  &__trend-info { flex: 1; }
+
+  &__trend-category {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+
+  &__trend-tag {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    transition: color $transition-fast;
+  }
+
+  &__trend-count {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+
+  &__trend-rank {
+    font-family: $font-mono;
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+    width: 20px;
+    text-align: center;
+  }
+}

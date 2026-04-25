@@ -1,0 +1,165 @@
+@use 'variables' as *;
+
+// --- Responsive Breakpoints ---
+@mixin respond-to($bp) {
+  @if $bp == sm    { @media (max-width: #{$bp-sm})  { @content; } }
+  @else if $bp == md  { @media (max-width: #{$bp-md})  { @content; } }
+  @else if $bp == lg  { @media (max-width: #{$bp-lg})  { @content; } }
+  @else if $bp == xl  { @media (max-width: #{$bp-xl})  { @content; } }
+  @else if $bp == min-lg { @media (min-width: #{$bp-lg}) { @content; } }
+}
+
+// --- Flexbox Utilities ---
+@mixin flex($direction: row, $align: center, $justify: flex-start, $gap: 0) {
+  display: flex;
+  flex-direction: $direction;
+  align-items: $align;
+  justify-content: $justify;
+  @if $gap != 0 { gap: $gap; }
+}
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// --- Glass Morphism ---
+@mixin glass($blur: 16px, $bg: rgba(26, 30, 42, 0.7)) {
+  background: $bg;
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+}
+
+// --- Card Base ---
+@mixin card($padding: $space-6) {
+  background: $color-bg-card;
+  border: 1px solid $color-border;
+  border-radius: $radius-lg;
+  padding: $padding;
+  box-shadow: $shadow-card;
+  transition: border-color $transition-base, box-shadow $transition-base;
+
+  &:hover {
+    border-color: $color-border-active;
+    box-shadow: $shadow-card, $shadow-accent;
+  }
+}
+
+// --- Truncate Text ---
+@mixin truncate($lines: 1) {
+  @if $lines == 1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  } @else {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+// --- Avatar Ring (Story) ---
+@mixin story-ring($size: 2px, $gap: 2px) {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -($size + $gap);
+    border-radius: $radius-full;
+    background: linear-gradient(135deg, $story-ring-start, $story-ring-end);
+    z-index: -1;
+  }
+}
+
+// --- Focus Ring ---
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: 3px;
+    border-radius: $radius-sm;
+  }
+}
+
+// --- Smooth Hover Lift ---
+@mixin hover-lift($y: -2px, $scale: 1.01) {
+  transition: transform $transition-spring, box-shadow $transition-base;
+
+  &:hover {
+    transform: translateY($y) scale($scale);
+    box-shadow: $shadow-card, $shadow-accent;
+  }
+}
+
+// --- Icon Button Base ---
+@mixin icon-btn($size: 36px) {
+  @include flex-center;
+  width: $size;
+  height: $size;
+  border-radius: $radius-full;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: background $transition-fast, transform $transition-spring;
+  flex-shrink: 0;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.07);
+    transform: scale(1.1);
+  }
+
+  &:active {
+    transform: scale(0.94);
+  }
+}
+
+// --- Scrollbar Custom ---
+@mixin custom-scrollbar($width: 4px, $thumb: $color-accent) {
+  scrollbar-width: thin;
+  scrollbar-color: $thumb transparent;
+
+  &::-webkit-scrollbar { width: $width; }
+  &::-webkit-scrollbar-track { background: transparent; }
+  &::-webkit-scrollbar-thumb {
+    background: $thumb;
+    border-radius: $radius-full;
+  }
+}
+
+// --- Gradient Text ---
+@mixin gradient-text($from: $color-accent, $to: $color-like) {
+  background: linear-gradient(135deg, $from, $to);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+// --- Dot Pulse Animation ---
+@mixin dot-pulse {
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: $radius-full;
+    background: $color-share;
+    border: 2px solid $color-bg-primary;
+    animation: pulse 2s infinite;
+  }
+}
+
+// --- Skeleton Loading ---
+@mixin skeleton {
+  background: linear-gradient(
+    90deg,
+    $color-bg-card 25%,
+    lighten($color-bg-card, 3%) 50%,
+    $color-bg-card 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s infinite;
+}

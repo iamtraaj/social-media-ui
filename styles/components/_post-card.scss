@@ -1,0 +1,237 @@
+@use '../abstracts' as *;
+
+.post-card {
+  @include card($space-6);
+  @include flex(column, stretch, flex-start, $space-4);
+  animation: fade-in-up 0.4s ease both;
+
+  @for $i from 1 through 8 {
+    &:nth-child(#{$i}) { animation-delay: #{($i - 1) * 0.07s}; }
+  }
+
+  &__header {
+    @include flex(row, flex-start, space-between, $space-3);
+  }
+
+  &__user {
+    @include flex(row, center, flex-start, $space-3);
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__avatar-wrap {
+    position: relative;
+    flex-shrink: 0;
+    cursor: pointer;
+
+    &--has-story {
+      .post-card__avatar-img {
+        @include story-ring(2px, 3px);
+      }
+    }
+  }
+
+  &__avatar-img {
+    width: 44px;
+    height: 44px;
+    border-radius: $radius-full;
+    overflow: hidden;
+    object-fit: cover;
+    display: block;
+    transition: transform $transition-spring;
+
+    &:hover { transform: scale(1.06); }
+  }
+
+  &__status-dot {
+    position: absolute;
+    bottom: 1px;
+    right: 1px;
+    width: 10px;
+    height: 10px;
+    border-radius: $radius-full;
+    background: $color-share;
+    border: 2px solid $color-bg-card;
+  }
+
+  &__meta { overflow: hidden; }
+
+  &__username {
+    font-weight: $font-weight-semibold;
+    font-size: $font-size-sm;
+    color: $color-text-primary;
+    @include truncate(1);
+    cursor: pointer;
+
+    &:hover { color: $color-accent-light; }
+  }
+
+  &__handle-row {
+    @include flex(row, center, flex-start, $space-2);
+  }
+
+  &__handle {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+    font-family: $font-mono;
+  }
+
+  &__dot {
+    width: 3px;
+    height: 3px;
+    border-radius: $radius-full;
+    background: $color-text-muted;
+  }
+
+  &__timestamp {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+  }
+
+  &__menu-btn {
+    @include icon-btn(32px);
+    color: $color-text-muted;
+    align-self: flex-start;
+
+    &:hover { color: $color-text-secondary; }
+  }
+
+  &__body { }
+
+  &__text {
+    font-size: $font-size-sm;
+    line-height: $line-height-relaxed;
+    color: $color-text-secondary;
+
+    // Hashtags and mentions
+    .post-card__tag {
+      color: $color-accent-light;
+      cursor: pointer;
+      font-weight: $font-weight-medium;
+
+      &:hover { text-decoration: underline; }
+    }
+  }
+
+  // --- Image ---
+  &__image-wrap {
+    border-radius: $radius-md;
+    overflow: hidden;
+    position: relative;
+    background: $color-bg-secondary;
+    cursor: pointer;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: transparent;
+      transition: background $transition-base;
+    }
+
+    &:hover::after {
+      background: rgba($color-accent, 0.07);
+    }
+  }
+
+  &__image {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+    transition: transform $transition-slow;
+
+    .post-card__image-wrap:hover & {
+      transform: scale(1.025);
+    }
+  }
+
+  &__stats {
+    @include flex(row, center, flex-start, $space-4);
+    padding-bottom: $space-4;
+    border-bottom: 1px solid $color-border;
+  }
+
+  &__stat {
+    font-size: $font-size-xs;
+    color: $color-text-muted;
+
+    strong {
+      color: $color-text-secondary;
+      font-weight: $font-weight-semibold;
+    }
+  }
+
+  // --- Actions row ---
+  &__actions {
+    @include flex(row, center, flex-start, 0);
+    margin: 0 (-$space-2);
+  }
+
+  &__action-btn {
+    @include flex(row, center, flex-start, $space-2);
+    padding: $space-2 $space-3;
+    border-radius: $radius-md;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: $color-text-secondary;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+    font-family: $font-body;
+    transition:
+      color $transition-base,
+      background $transition-base,
+      transform $transition-spring;
+    flex: 1;
+    justify-content: center;
+
+    svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      transition: transform $transition-spring;
+    }
+
+    span { @include respond-to(sm) { display: none; } }
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.04);
+
+      svg { transform: scale(1.18); }
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+
+    // --- Like variant ---
+    &--like {
+      &:hover { color: $color-like; }
+
+      &.post-card__action-btn--active {
+        color: $color-like;
+
+        svg {
+          filter: drop-shadow(0 0 6px $color-like-glow);
+          animation: pop-in 0.3s $transition-spring;
+        }
+      }
+    }
+
+    // --- Comment variant ---
+    &--comment {
+      &:hover { color: $color-comment; }
+    }
+
+    // --- Share variant ---
+    &--share {
+      &:hover { color: $color-share; }
+    }
+  }
+
+  // --- Bookmarked state ---
+  &--bookmarked {
+    border-color: rgba($color-accent, 0.3);
+  }
+}

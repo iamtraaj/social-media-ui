@@ -1,0 +1,152 @@
+@use '../abstracts' as *;
+
+.feed-page {
+  @include flex(column, stretch, flex-start, $space-5);
+  padding: $space-6 $space-8;
+  max-width: calc(#{$feed-max-width} + #{$space-8 * 2});  width: 100%;
+  margin: 0 auto;
+
+  @include respond-to(sm) {
+    padding: $space-4;
+    gap: $space-4;
+  }
+
+  // --- New Post Box ---
+  &__compose {
+    @include card($space-5);
+    @include flex(row, center, flex-start, $space-3);
+
+    &-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: $radius-full;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 2px solid $color-border;
+    }
+
+    &-input {
+      flex: 1;
+      height: 42px;
+      background: $color-bg-input;
+      border: 1px solid $color-border;
+      border-radius: $radius-full;
+      padding: 0 $space-5;
+      color: $color-text-secondary;
+      font-size: $font-size-sm;
+      font-family: $font-body;
+      cursor: pointer;
+      transition: border-color $transition-base, background $transition-base;
+
+      &::placeholder { color: $color-text-muted; }
+
+      &:focus {
+        outline: none;
+        border-color: $color-border-active;
+        background: rgba($color-accent, 0.05);
+        cursor: text;
+      }
+    }
+
+    &-actions {
+      @include flex(row, center, flex-end, $space-2);
+
+      @include respond-to(sm) { display: none; }
+    }
+
+    &-action {
+      @include icon-btn(34px);
+      color: $color-text-muted;
+
+      &:hover { color: $color-accent-light; }
+
+      svg { width: 18px; height: 18px; }
+    }
+  }
+
+  // --- Filter Tabs ---
+  &__tabs {
+    @include flex(row, center, flex-start, $space-2);
+    overflow-x: auto;
+    @include custom-scrollbar(2px);
+
+    &::-webkit-scrollbar { display: none; }
+  }
+
+  &__tab {
+    @include flex(row, center, flex-start, $space-2);
+    padding: $space-2 $space-4;
+    border-radius: $radius-full;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-text-muted;
+    cursor: pointer;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    transition:
+      color $transition-base,
+      background $transition-base,
+      border-color $transition-base;
+
+    svg { width: 14px; height: 14px; }
+
+    &:hover {
+      color: $color-text-secondary;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    &--active {
+      color: $color-text-primary;
+      background: rgba($color-accent, 0.12);
+      border-color: $color-border-active;
+    }
+  }
+
+  // --- Posts list ---
+  &__posts {
+    @include flex(column, stretch, flex-start, $space-4);
+  }
+
+  // --- Loading state ---
+  &__skeleton {
+    @include card($space-6);
+    @include flex(column, stretch, flex-start, $space-4);
+
+    &-header {
+      @include flex(row, center, flex-start, $space-3);
+    }
+
+    &-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: $radius-full;
+      @include skeleton;
+    }
+
+    &-lines {
+      @include flex(column, flex-start, flex-start, $space-2);
+      flex: 1;
+    }
+
+    &-line {
+      height: 12px;
+      border-radius: $radius-sm;
+      @include skeleton;
+
+      &:nth-child(1) { width: 40%; }
+      &:nth-child(2) { width: 25%; }
+    }
+
+    &-body {
+      height: 80px;
+      border-radius: $radius-md;
+      @include skeleton;
+    }
+
+    &-image {
+      aspect-ratio: 16/9;
+      border-radius: $radius-md;
+      @include skeleton;
+    }
+  }
+}
